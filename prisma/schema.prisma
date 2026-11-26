@@ -266,7 +266,38 @@ model Pairing {
   ieltsScore        String?
   northStarCard     String? // Mentor's north star card for this pairing
 
+  monitorFlag PairingFlag?
+  reminders   PairingReminder[]
+
   @@unique([mentorId, menteeId])
+}
+
+// ──────────────────────────────────────────────
+// ADMIN MONITORING
+// ──────────────────────────────────────────────
+
+/// Admin-set condition of a pairing (e.g. paused for IELTS prep).
+model PairingFlag {
+  pairingId String   @id
+  flag      String // key in MONITOR_FLAGS (src/lib/monitoring.ts)
+  note      String?
+  reviewAt  String? // "YYYY-MM-DD" — when to look at this flag again
+  updatedAt DateTime @updatedAt
+
+  pairing Pairing @relation(fields: [pairingId], references: [id], onDelete: Cascade)
+}
+
+/// Log of WhatsApp reminders the admin sent by hand.
+model PairingReminder {
+  id        String   @id @default(cuid())
+  pairingId String
+  target    String // "mentor" | "mentee"
+  note      String?
+  createdAt DateTime @default(now())
+
+  pairing Pairing @relation(fields: [pairingId], references: [id], onDelete: Cascade)
+
+  @@index([pairingId])
 }
 
 // ──────────────────────────────────────────────

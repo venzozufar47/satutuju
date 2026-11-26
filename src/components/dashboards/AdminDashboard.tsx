@@ -9,6 +9,7 @@ import Avatar from "@/components/ui/Avatar";
 import Badge from "@/components/ui/Badge";
 import { SkeletonDashboard } from "@/components/ui/Skeleton";
 import { ConfirmModal } from "@/components/ui/Modal";
+import MonitoringBoard from "@/components/admin/MonitoringBoard";
 import { useTheme } from "@/lib/theme";
 
 interface User {
@@ -63,7 +64,7 @@ interface FeedbackItem {
   updatedAt: string;
 }
 
-type AdminTab = "pairings" | "quality";
+type AdminTab = "monitoring" | "pairings" | "quality";
 type PairingsTab = "active" | "archived";
 
 export default function AdminDashboard() {
@@ -74,7 +75,7 @@ export default function AdminDashboard() {
   const [mentors, setMentors] = useState<User[]>([]);
   const [mentees, setMentees] = useState<User[]>([]);
   const [showCreate, setShowCreate] = useState(false);
-  const [tab, setTab] = useState<AdminTab>("pairings");
+  const [tab, setTab] = useState<AdminTab>("monitoring");
   const [pairingsTab, setPairingsTab] = useState<PairingsTab>("active");
   const [pairingSearch, setPairingSearch] = useState("");
   const [pairingSort, setPairingSort] = useState<"latest" | "name">("latest");
@@ -291,7 +292,13 @@ export default function AdminDashboard() {
             <Icon name={resolvedTheme === "dark" ? "sun" : "moon"} size={16} />
           </button>
           <button
-            onClick={() => setShowCreate(!showCreate)}
+            onClick={() => {
+              // From another tab the form is hidden, so the click must open it.
+              const visible = tab === "pairings" && pairingsTab === "active";
+              setTab("pairings");
+              setPairingsTab("active");
+              setShowCreate(visible ? !showCreate : true);
+            }}
             className="btn-primary"
           >
             <Icon name="plus" size={16} />
@@ -303,16 +310,17 @@ export default function AdminDashboard() {
       {/* One segmented control replaces the old two stacked toggle rows. */}
       <div className="flex flex-wrap gap-1 bg-surface-elevated rounded-xl p-1 w-fit">
         {[
+          { key: "monitoring", label: "Monitoring", count: null },
           { key: "active", label: "Active", count: pairings.filter((p) => p.status === "active").length },
           { key: "archived", label: "Archived", count: pairings.filter((p) => p.status !== "active").length },
           { key: "quality", label: "Quality Control", count: null },
         ].map((t) => {
-          const isOn = t.key === "quality" ? tab === "quality" : tab === "pairings" && pairingsTab === t.key;
+          const isOn = t.key === "monitoring" || t.key === "quality" ? tab === t.key : tab === "pairings" && pairingsTab === t.key;
           return (
             <button
               key={t.key}
               onClick={() => {
-                if (t.key === "quality") setTab("quality");
+                if (t.key === "monitoring" || t.key === "quality") setTab(t.key);
                 else { setTab("pairings"); setPairingsTab(t.key as PairingsTab); }
               }}
               className={`flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg transition ${
@@ -327,6 +335,8 @@ export default function AdminDashboard() {
           );
         })}
       </div>
+
+      {tab === "monitoring" && <MonitoringBoard />}
 
       {tab === "quality" && (
         <div className="space-y-6">
