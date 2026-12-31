@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import { landingCopy, COMMUNITY_URL } from "@/lib/landing-copy";
+import type { LandingVariant } from "@/lib/landing-rework";
 import { MENTORS } from "@/lib/mentors";
 import EditableMentorPhoto from "./EditableMentorPhoto";
 import { useEditPanelOpen } from "@/lib/photo-edit-context";
@@ -24,9 +25,12 @@ const t = landingCopy.id.hero;
 interface MobileHeroSectionProps {
   /** Background index picked server-side (matches desktop hero). */
   initialBgIndex: number;
+  /** Rework copy and link overrides; omitted on the live landing page. */
+  variant?: LandingVariant;
 }
 
-export default function MobileHeroSection({ initialBgIndex }: MobileHeroSectionProps) {
+export default function MobileHeroSection({ initialBgIndex, variant }: MobileHeroSectionProps) {
+  const copy = { ...t, ...variant?.hero };
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -113,19 +117,19 @@ export default function MobileHeroSection({ initialBgIndex }: MobileHeroSectionP
       <div className="relative z-10 max-w-md mx-auto">
         {/* Question hook — sits above everything as the lead-in. */}
         <p className="text-center text-[14px] text-primary-800/85 leading-[1.5] mb-3 mx-auto max-w-[320px]">
-          {t.headlineLine1}
+          {copy.headlineLine1}
         </p>
 
         {/* Top headline — frames the mentor card below as a meet-the-team moment. */}
         <h1 className="text-center font-[family-name:var(--font-heading)] text-[30px] sm:text-[34px] font-extrabold text-primary leading-[1.05] tracking-[-0.025em] mb-3">
-          Meet our wonderful mentors.
+          {variant ? variant.hero.mainHeadline : "Meet our wonderful mentors."}
         </h1>
 
         {/* Eyebrow badge — sits between the title and the photo card. */}
         <div className="flex justify-center mb-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-primary-200/40 text-[11.5px] font-semibold text-primary-700">
             <Icon name="puzzle" size={12} />
-            {t.badge}
+            {copy.badge}
           </div>
         </div>
 
@@ -222,21 +226,21 @@ export default function MobileHeroSection({ initialBgIndex }: MobileHeroSectionP
         {/* Secondary headline — italic accent on the last 2 words via
             Instrument Serif for a signature brand-voice flourish. */}
         <h2 className="text-center font-[family-name:var(--font-heading)] text-[26px] sm:text-[30px] font-extrabold text-primary leading-[1.1] tracking-[-0.02em] mb-3.5 max-w-[340px] mx-auto">
-          <SplitItalicTail text={t.headlineLine2} tailWords={2} />
+          <SplitItalicTail text={copy.headlineLine2} tailWords={2} />
         </h2>
 
         {/* Sub — centered with a comfortable measure */}
         <p className="text-center text-[14px] text-primary-800/85 leading-[1.55] mb-6 mx-auto max-w-[340px]">
-          {t.subheadline}
+          {copy.subheadline}
         </p>
 
         {/* CTAs */}
         <div className="flex flex-col gap-2.5 mb-4">
           <Link
-            href="/signup"
+            href={variant?.ctaHref ?? "/signup"}
             className="btn-primary inline-flex items-center justify-center gap-2 w-full min-h-[52px] rounded-[14px] text-[15px] font-bold shadow-[var(--shadow-lg)]"
           >
-            {t.primaryCta}
+            {copy.primaryCta}
             <Icon name="arrow-right" size={15} />
           </Link>
           <a
@@ -251,7 +255,7 @@ export default function MobileHeroSection({ initialBgIndex }: MobileHeroSectionP
 
         {/* Refundable Deposit — subtle footnote, centered */}
         <p className="text-center text-[10.5px] leading-[1.45] text-primary-700/80 font-medium max-w-[320px] mx-auto">
-          *{t.statFree}
+          *{copy.statFree}
         </p>
       </div>
     </section>

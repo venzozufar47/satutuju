@@ -13,6 +13,7 @@ import {
   PhotoEditProvider,
   type PhotoEditInitialData,
 } from "@/lib/photo-edit-context";
+import type { LandingVariant } from "@/lib/landing-rework";
 
 // Code-split: mentor showcases hydrate lazily so the initial JS bundle
 // stays slim. SSR is still on so the HTML carries their content.
@@ -25,9 +26,11 @@ interface LandingPageProps {
   /** Server-prefetched landing data so PhotoEditProvider hydrates without
    *  a client round-trip — mentor photos appear immediately, no fade-gate. */
   initialData: PhotoEditInitialData;
+  /** Rework copy and link overrides; omitted on the live landing page. */
+  variant?: LandingVariant;
 }
 
-export default function LandingPage({ initialBgIndex, initialData }: LandingPageProps) {
+export default function LandingPage({ initialBgIndex, initialData, variant }: LandingPageProps) {
   return (
     <PhotoEditProvider initialData={initialData}>
       <div className="force-light min-h-screen">
@@ -35,10 +38,10 @@ export default function LandingPage({ initialBgIndex, initialData }: LandingPage
         <main>
           {/* Hero — mobile/tablet (<lg) gets V2 mentor-grid layout, lg+ keeps the existing 7/5 hero */}
           <div className="lg:hidden">
-            <MobileHeroSection initialBgIndex={initialBgIndex} />
+            <MobileHeroSection initialBgIndex={initialBgIndex} variant={variant} />
           </div>
           <div className="hidden lg:contents">
-            <HeroSection initialBgIndex={initialBgIndex} />
+            <HeroSection initialBgIndex={initialBgIndex} variant={variant} />
           </div>
           <UniversityLogoMarquee />
           {/* Mentor showcase — mobile gets the snap-carousel + filters layout, lg+ keeps the cinematic dark stage */}
@@ -49,9 +52,9 @@ export default function LandingPage({ initialBgIndex, initialData }: LandingPage
             <MentorMarquee />
           </div>
           <StickyValueProps />
-          <HowItWorks />
+          <HowItWorks variant={variant} />
           <FaqSection />
-          <CTABanner />
+          <CTABanner variant={variant} />
         </main>
         <Footer />
         <AdminOnlyToolbar />

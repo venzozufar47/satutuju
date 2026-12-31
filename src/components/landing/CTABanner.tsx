@@ -2,9 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import { landingCopy, COMMUNITY_URL } from "@/lib/landing-copy";
+import type { LandingVariant } from "@/lib/landing-rework";
 
-export default function CTABanner() {
-  const t = landingCopy.id.finalCta;
+export default function CTABanner({ variant }: { variant?: LandingVariant }) {
+  const t = { ...landingCopy.id.finalCta, ...variant?.finalCta };
   return (
     <section className="relative bg-primary py-20 overflow-hidden">
       {/* Mesh of soft highlights — lighter blues/purples/cyan tints on top
@@ -113,7 +114,7 @@ export default function CTABanner() {
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
-            href="/signup"
+            href={variant?.ctaHref ?? "/signup"}
             className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-primary font-bold rounded-xl hover:bg-primary-50 shadow-[var(--shadow-lg)] hover:shadow-[var(--shadow-xl)] transition-all text-base"
           >
             {t.primary}

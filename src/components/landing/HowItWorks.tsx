@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import { landingCopy } from "@/lib/landing-copy";
+import type { LandingVariant } from "@/lib/landing-rework";
 
 type Copy = (typeof landingCopy)["id"];
 
@@ -196,14 +197,14 @@ function CalendarVisual({ active, copy }: { active: boolean; copy: Copy["visuals
   );
 }
 
-export default function HowItWorks() {
+export default function HowItWorks({ variant }: { variant?: LandingVariant }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   // After a manual click on a step, suppress auto-advance until this
   // timestamp passes (3s after the most recent click).
   const cooldownUntilRef = useRef(0);
-  const t = landingCopy.id.howItWorks;
+  const t = { ...landingCopy.id.howItWorks, ...variant?.howItWorks };
   const v = landingCopy.id.visuals;
 
   useEffect(() => {

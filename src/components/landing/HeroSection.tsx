@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import { landingCopy, COMMUNITY_URL } from "@/lib/landing-copy";
+import type { LandingVariant } from "@/lib/landing-rework";
 import type { Mentor } from "@/lib/mentors";
 import MentorAvatar from "./MentorAvatar";
 import EditableMentorPhoto from "./EditableMentorPhoto";
@@ -18,9 +19,12 @@ interface HeroSectionProps {
   /** Background index picked server-side. SSR delivers the right image
    *  immediately, eliminating the client-side swap flicker. */
   initialBgIndex: number;
+  /** Rework copy and link overrides; omitted on the live landing page. */
+  variant?: LandingVariant;
 }
 
-export default function HeroSection({ initialBgIndex }: HeroSectionProps) {
+export default function HeroSection({ initialBgIndex, variant }: HeroSectionProps) {
+  const copy = { ...t, ...variant?.hero };
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -113,14 +117,18 @@ export default function HeroSection({ initialBgIndex }: HeroSectionProps) {
           <div className="lg:col-span-7 animate-fade-in-up">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm text-sm text-primary-700 font-semibold shadow-sm border border-white">
               <Icon name="puzzle" size={14} />
-              {t.badge}
+              {copy.badge}
             </div>
 
             <p className="mt-4 text-base lg:text-base text-primary-800/80 leading-relaxed max-w-xl">
-              {t.headlineLine1}
+              {copy.headlineLine1}
             </p>
 
             <h1 className="mt-2 font-[family-name:var(--font-heading)] text-[28px] sm:text-[36px] lg:text-[44px] xl:text-[52px] font-extrabold text-primary leading-[1.05] tracking-tight max-w-2xl">
+              {variant ? (
+                variant.hero.mainHeadline
+              ) : (
+                <>
               Mentor{" "}
               <Image
                 src="/logo-wordmark.png"
@@ -131,10 +139,12 @@ export default function HeroSection({ initialBgIndex }: HeroSectionProps) {
                 className="inline-block h-[1.1em] w-auto align-middle -translate-y-[0.02em]"
               />{" "}
               siap bimbing kamu dari nol
+                </>
+              )}
             </h1>
 
             <p className="mt-4 text-base text-primary-800/85 leading-relaxed max-w-lg">
-              {t.subheadline}
+              {copy.subheadline}
             </p>
 
             {/* Compact mobile-only mentor card */}
@@ -142,10 +152,10 @@ export default function HeroSection({ initialBgIndex }: HeroSectionProps) {
 
             <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-3 items-stretch sm:items-center">
               <Link
-                href="/signup"
+                href={variant?.ctaHref ?? "/signup"}
                 className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold whitespace-nowrap shadow-[var(--shadow-lg)] hover:shadow-[var(--shadow-xl)] transition-all"
               >
-                {t.primaryCta}
+                {copy.primaryCta}
                 <Icon name="arrow-right" size={16} />
               </Link>
               <a
@@ -158,7 +168,7 @@ export default function HeroSection({ initialBgIndex }: HeroSectionProps) {
               </a>
             </div>
             <p className="mt-3 text-[11px] italic text-primary-700/75 leading-relaxed">
-              *{t.statFree}
+              *{copy.statFree}
             </p>
 
             {/* Mentor avatar strip — moved into the text column */}
