@@ -3,6 +3,7 @@ import "server-only";
 import { supabase } from "@/lib/supabase";
 import { LEAD_EMAIL_TEMPLATE_COLUMNS } from "@/lib/db-columns";
 import { sendWhatsapp } from "@/lib/integrations/fonnte";
+import { OUTBOUND_DISABLED, OUTBOUND_DISABLED_ERROR } from "@/lib/outbound-guard";
 import { completeStepByTrigger } from "./leads/step-helpers";
 import { newOutreachLogId, newStageHistoryId } from "./leads/ids";
 import {
@@ -93,6 +94,14 @@ export async function sendLeadWhatsapp(
   const olgId = newOutreachLogId();
   const now = new Date().toISOString();
   const subjectLabel = `WhatsApp · ${templateUsed}`;
+
+  // Preview link: never message a real lead, and leave their outreach log alone.
+  if (OUTBOUND_DISABLED) {
+    return {
+      ok: false, outreachId: olgId, fonnteMessageId: null, stageAdvanced: false,
+      error: OUTBOUND_DISABLED_ERROR,
+    };
+  }
 
   const sendRes = await sendWhatsapp({ to, message: body });
 

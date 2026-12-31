@@ -1,4 +1,5 @@
 import { loadAuth, makeAuthedClient } from "@/lib/integrations/google-calendar";
+import { OUTBOUND_DISABLED } from "@/lib/outbound-guard";
 
 const tz = process.env.CALENDAR_TIMEZONE || "Asia/Jakarta";
 
@@ -33,6 +34,8 @@ export async function createCalendarEvent(params: {
   attendeeEmails: string[];
   description?: string;
 }): Promise<{ eventId: string; meetLink: string } | null> {
+  // Calendar events email invitations to the attendees.
+  if (OUTBOUND_DISABLED) return null;
   const calendar = await getCalendar();
   if (!calendar) {
     console.error("Google Calendar: not connected. Visit /api/auth/google to authorize.");
@@ -99,6 +102,7 @@ export async function createCalendarEvent(params: {
 }
 
 export async function deleteCalendarEvent(eventId: string): Promise<void> {
+  if (OUTBOUND_DISABLED) return;
   const calendar = await getCalendar();
   if (!calendar) return;
 

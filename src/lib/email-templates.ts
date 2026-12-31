@@ -7,6 +7,7 @@
  */
 
 import { Resend } from "resend";
+import { OUTBOUND_DISABLED } from "@/lib/outbound-guard";
 
 const FROM_DEFAULT = "Satu Tuju <noreply@satutuju.id>";
 
@@ -32,7 +33,7 @@ async function send(opts: {
   subject: string;
   html: string;
 }): Promise<void> {
-  if (!process.env.RESEND_API_KEY) {
+  if (OUTBOUND_DISABLED || !process.env.RESEND_API_KEY) {
     console.log("[email] would send →", opts.to, "·", opts.subject);
     console.log("[email] preview:\n", opts.html.replace(/<[^>]+>/g, "").slice(0, 400));
     return;

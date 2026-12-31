@@ -1,5 +1,7 @@
 import "server-only";
 
+import { OUTBOUND_DISABLED, OUTBOUND_DISABLED_ERROR } from "@/lib/outbound-guard";
+
 /**
  * Fonnte WhatsApp API client. Fonnte is the WA gateway service Satu Tuju
  * uses to send outbound WhatsApp messages from a verified number.
@@ -47,6 +49,7 @@ export function normalizeWhatsappNumber(raw: string): string | null {
 }
 
 export async function sendWhatsapp(args: SendWhatsappArgs): Promise<SendWhatsappResult> {
+  if (OUTBOUND_DISABLED) return { ok: false, error: OUTBOUND_DISABLED_ERROR };
   const apiKey = process.env.FONNTE_API_KEY;
   if (!apiKey) {
     return { ok: false, error: "FONNTE_API_KEY env var not set" };

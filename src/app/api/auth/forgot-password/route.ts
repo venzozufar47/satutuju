@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { Resend } from "resend";
 import crypto from "crypto";
+import { OUTBOUND_DISABLED } from "@/lib/outbound-guard";
 
 export async function POST(req: NextRequest) {
   const resend = new Resend(process.env.RESEND_API_KEY);
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
     .ilike("email", email.trim())
     .single();
 
-  if (user) {
+  if (user && !OUTBOUND_DISABLED) {
     const token = crypto.randomBytes(32).toString("hex");
     const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString(); // 1 hour
 
