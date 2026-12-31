@@ -918,3 +918,27 @@ model GoogleConnection {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 }
+
+// 2027 rework: what a visitor submits on /mulai/daftar. Files are stored in
+// the private "readiness-docs" bucket; `documents` lists them as
+// [{ category, fileName, filePath, fileSize, mimeType }].
+model ReadinessApplication {
+  id              String   @id
+  fullName        String
+  whatsappNumber  String
+  email           String
+  lastEducation   String
+  targetCountry   String
+  targetCampus    String?
+  plannedIntake   String
+  linkedinUrl     String?
+  scholarshipPlan String?
+  documents       Json     @default("[]")
+  status          String   @default("received") // "received" | "in_review" | "sent"
+  consentAt       DateTime
+  uploadToken     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @default(now())
+
+  @@index([createdAt])
+}

@@ -12,3 +12,7 @@ export const STORAGE_BUCKET = "documents";
 // Files here are only reachable through the authed streaming API
 // (/api/mentee-deposit/proof), never via public URLs.
 export const DEPOSIT_PROOF_BUCKET = "deposit-proofs";
+
+// Private bucket (public=false) for documents sent with a readiness
+// application (CV, essay, IELTS certificate). Server-side access only.
+export const READINESS_DOCS_BUCKET = "readiness-docs";

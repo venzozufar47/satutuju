@@ -1,30 +1,27 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import ReadinessForm from "@/components/mulai/ReadinessForm";
 
 export const metadata: Metadata = {
   title: "Mulai langkah pertamamu | SatuTuju",
   robots: { index: false, follow: false },
 };
 
-// Placeholder until the data and document form is built.
 export default function Daftar() {
   return (
-    <main className="force-light min-h-screen flex items-center justify-center bg-white px-5">
-      <div className="max-w-md text-center">
-        <h1 className="text-2xl font-bold text-foreground font-[family-name:var(--font-heading)]">
-          Formulir sedang disiapkan
-        </h1>
-        <p className="mt-3 text-sm text-text-muted-2">
-          Di sini nanti kamu mengisi data diri dan mengunggah dokumen. Report
-          card pribadimu dikirim lewat WhatsApp setelah profilmu ditelaah.
-        </p>
-        <Link
-          href="/mulai"
-          className="btn-primary mt-6 inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-bold"
-        >
+    <div className="force-light min-h-screen bg-surface-elevated">
+      <header className="mx-auto flex max-w-lg items-center justify-between px-5 py-4">
+        <Link href="/mulai" aria-label="Satu Tuju">
+          <Image src="/logo-wordmark.png" alt="Satu Tuju" width={3201} height={757} className="h-7 w-auto" priority />
+        </Link>
+        <Link href="/mulai" className="py-3 text-sm font-semibold text-primary">
           Kembali
         </Link>
-      </div>
-    </main>
+      </header>
+      <main className="mx-auto max-w-lg px-5 pb-16 pt-2">
+        <ReadinessForm />
+      </main>
+    </div>
   );
 }
