@@ -47,3 +47,12 @@ export function validateReadiness(
     errors.linkedinUrl = "Tautan harus diawali https://";
   return errors;
 }
+
+export const READINESS_STATUSES = ["received", "in_review", "sent"] as const;
+export type ReadinessStatus = (typeof READINESS_STATUSES)[number];
+
+export const READINESS_STATUS_LABEL: Record<ReadinessStatus, string> = {
+  received: "Baru masuk",
+  in_review: "Sedang ditelaah",
+  sent: "Report terkirim",
+};

@@ -69,6 +69,7 @@ const NAV_ITEMS: Record<string, NavItem[]> = {
         { href: "/dashboard/admin/deposits",  label: "Deposit", icon: "wallet"   },
         { href: "/dashboard/admin/contracts", label: "Kontrak", icon: "document" },
         { href: "/dashboard/admin/feedback",  label: "Masukan", icon: "chat"     },
+        { href: "/dashboard/admin/readiness", label: "Pendaftar", icon: "inbox"  },
       ],
     },
     {
