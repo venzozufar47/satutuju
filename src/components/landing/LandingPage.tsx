@@ -9,6 +9,7 @@ import FaqSection from "./FaqSection";
 import CTABanner from "./CTABanner";
 import Footer from "./Footer";
 import AdminOnlyToolbar from "./AdminOnlyToolbar";
+import ProductsSection from "@/components/mulai/ProductsSection";
 import {
   PhotoEditProvider,
   type PhotoEditInitialData,
@@ -34,7 +35,7 @@ export default function LandingPage({ initialBgIndex, initialData, variant }: La
   return (
     <PhotoEditProvider initialData={initialData}>
       <div className="force-light min-h-screen">
-        <Navbar />
+        <Navbar homeHref={variant?.homeHref} />
         <main>
           {/* Hero — mobile/tablet (<lg) gets V2 mentor-grid layout, lg+ keeps the existing 7/5 hero */}
           <div className="lg:hidden">
@@ -44,6 +45,7 @@ export default function LandingPage({ initialBgIndex, initialData, variant }: La
             <HeroSection initialBgIndex={initialBgIndex} variant={variant} />
           </div>
           <UniversityLogoMarquee />
+          {variant?.products && <ProductsSection products={variant.products} />}
           {/* Mentor showcase — mobile gets the snap-carousel + filters layout, lg+ keeps the cinematic dark stage */}
           <div className="lg:hidden">
             <MobileMentorMarquee />

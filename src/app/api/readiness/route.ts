@@ -5,6 +5,7 @@ import {
   validateReadiness,
   type ReadinessFields,
 } from "@/lib/readiness";
+import { INTERESTS } from "@/lib/rework-products";
 
 const FIELD_KEYS: (keyof ReadinessFields)[] = [
   "fullName",
@@ -54,6 +55,7 @@ export async function POST(req: NextRequest) {
     plannedIntake: fields.plannedIntake,
     linkedinUrl: fields.linkedinUrl || null,
     scholarshipPlan: fields.scholarshipPlan || null,
+    interest: INTERESTS.find((i) => i === body.interest) ?? null,
     consentAt: new Date().toISOString(),
     uploadToken,
   });

@@ -1,10 +1,17 @@
+import { PRODUCT_CARDS, type ProductCard } from "@/lib/rework-products";
+
 /**
- * Copy and link overrides for the 2027 rework landing page (`/mulai`).
+ * Copy and link overrides for the 2027 rework landing pages: the main page
+ * (`/mulai`, all products) and the mentoring funnel (`/mulai/mentoring`).
  * The live landing page (`/`) passes no variant and stays unchanged.
  */
 export interface LandingVariant {
   /** Where the primary buttons lead. */
   ctaHref: string;
+  /** Where the navbar logo leads. */
+  homeHref: string;
+  /** Product cards shown under the hero (main page only). */
+  products?: ProductCard[];
   hero: {
     badge: string;
     /** Replaces the fixed big headline of the live hero. */
@@ -26,8 +33,9 @@ export interface LandingVariant {
   };
 }
 
-export const REWORK_VARIANT: LandingVariant = {
-  ctaHref: "/mulai/daftar",
+export const MENTORING_VARIANT: LandingVariant = {
+  ctaHref: "/mulai/daftar?minat=mentoring",
+  homeHref: "/mulai",
   hero: {
     badge: "Mentorship 1-on-1 bareng alumni kampus top dunia",
     mainHeadline: "Kuliah di luar negeri lebih dekat dari yang kamu kira",
@@ -64,5 +72,22 @@ export const REWORK_VARIANT: LandingVariant = {
     subheading:
       "Kirim data kamu sekarang, atau gabung komunitas SatuTuju buat liat-liat dulu.",
     primary: "Mulai langkah pertamamu",
+  },
+};
+
+export const HUB_VARIANT: LandingVariant = {
+  ...MENTORING_VARIANT,
+  ctaHref: "/mulai/daftar",
+  products: PRODUCT_CARDS,
+  hero: {
+    badge: "Persiapan S2 luar negeri, lengkap di satu tempat",
+    mainHeadline: "Satu tempat buat semua persiapan S2 kamu ke luar negeri",
+    headlineLine1: "Mau lanjut S2 ke luar negeri?",
+    headlineLine2: "Dari mentor sampai review dokumen, semuanya ada",
+    subheadline:
+      "Mentoring 1-on-1 bareng alumni kampus top dunia, review CV dan essay, sampai kelas IELTS. Pilih yang kamu butuhin, atau mulai dari report card pribadi kamu",
+    primaryCta: "Mulai langkah pertamamu",
+    statFree:
+      "Kirim data dan dokumen kamu, report card pribadi kami kirim lewat WhatsApp.",
   },
 };

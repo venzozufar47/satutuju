@@ -933,6 +933,7 @@ model ReadinessApplication {
   plannedIntake   String
   linkedinUrl     String?
   scholarshipPlan String?
+  interest        String?  // "mentoring" | "cv" | "essay" | "ielts": funnel page the visitor came from
   documents       Json     @default("[]")
   status          String   @default("received") // "received" | "in_review" | "sent"
   consentAt       DateTime

@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS "ReadinessApplication" (
   "plannedIntake"   TEXT         NOT NULL,
   "linkedinUrl"     TEXT,
   "scholarshipPlan" TEXT,
+  "interest"        TEXT,
   "documents"       JSONB        NOT NULL DEFAULT '[]'::jsonb,
   "status"          TEXT         NOT NULL DEFAULT 'received',
   "consentAt"       TIMESTAMP(3) NOT NULL,

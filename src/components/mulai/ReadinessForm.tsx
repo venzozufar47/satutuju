@@ -11,6 +11,7 @@ import {
   type DocCategory,
   type ReadinessFields,
 } from "@/lib/readiness";
+import { INTEREST_LABEL, type Interest } from "@/lib/rework-products";
 
 const EMPTY: ReadinessFields = {
   fullName: "",
@@ -44,7 +45,7 @@ const inputClass =
 
 type Errors = Partial<Record<keyof ReadinessFields, string>>;
 
-export default function ReadinessForm() {
+export default function ReadinessForm({ interest }: { interest?: Interest }) {
   const [step, setStep] = useState<1 | 2 | "done">(1);
   const [fields, setFields] = useState<ReadinessFields>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -98,7 +99,7 @@ export default function ReadinessForm() {
       const res = await fetch("/api/readiness", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, consent, website }),
+        body: JSON.stringify({ ...fields, consent, website, interest }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -191,7 +192,9 @@ export default function ReadinessForm() {
           <div className="h-1.5 flex-1 rounded-full bg-primary" />
           <div className={`h-1.5 flex-1 rounded-full ${step === 2 ? "bg-primary" : "bg-border"}`} />
         </div>
-        <p className="mt-2 text-xs text-text-muted-2">Langkah {step} dari 2</p>
+        <p className="mt-2 text-xs text-text-muted-2">
+          Langkah {step} dari 2{interest && ` · ${INTEREST_LABEL[interest]}`}
+        </p>
       </div>
 
       {step === 1 ? (

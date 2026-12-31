@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import LandingPage from "@/components/landing/LandingPage";
 import { BG_PHOTOS } from "@/lib/landing-bg-photos";
 import { fetchLandingData } from "@/lib/landing-data-server";
-import { REWORK_VARIANT } from "@/lib/landing-rework";
+import { HUB_VARIANT } from "@/lib/landing-rework";
 
-// 2027 rework landing page: same sections as `/`, with new hero copy,
+// 2027 rework, main page: the live landing sections plus product cards,
 // new steps and buttons that lead to the data form. Not indexed while
 // it is under review.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -18,7 +18,7 @@ export default async function Mulai() {
     <LandingPage
       initialBgIndex={initialBgIndex}
       initialData={initialData}
-      variant={REWORK_VARIANT}
+      variant={HUB_VARIANT}
     />
   );
 }
